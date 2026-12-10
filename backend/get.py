@@ -17,17 +17,27 @@ def extract_bvid(url):
         return None # 没找到，说明输入的链接有问题
 
 def load_bilibili_cookie():
-    env_path = Path(__file__).resolve().parents[1] / ".env"
+    # 把原来的 parents[1] 改成 parents[0] 或者 parent
+    # 意思是：找当前文件所在的同级目录下的 .env
+    env_path = Path(__file__).resolve().parent / ".env" 
+    
     if not env_path.is_file():
         return ""
-
+        
     for line in env_path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
+        # 跳过空行和注释行
         if not line or line.startswith("#"):
             continue
+        
+        # 按照等号分割
         name, separator, value = line.partition("=")
+        
+        # 匹配键名
         if separator and name.strip() == "BILIBILI_COOKIE":
-            return value.strip().strip('"').strip("'")
+            # 去掉值两边的引号（单引号或双引号）并返回
+            return value.strip().strip("'").strip('"')
+            
     return ""
 
 
@@ -60,7 +70,7 @@ def run_download(user_input: str) -> dict:
     # 清理文件名中的非法字符
     safe_title = re.sub(r'[\\/:*?"<>|]', '_', title)
 
-    save_dir = r"D:\ZhuoMian\Python\爬虫\mp4"
+    save_dir = r"b站视频下载"
 
     # 2. 如果电脑上没有这个文件夹，自动帮你建一个
     if not os.path.exists(save_dir):

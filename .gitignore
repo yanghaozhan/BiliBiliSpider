@@ -6,9 +6,12 @@ frontend/dist/
 .env
 .env.*
 !.env.example
-/mp4/
+/b站视频下载/
 backend/downloads/
 *.mp4
 *.mp3
 *.m4a
 *.webm
+
+# 保留便携 Python 运行环境和依赖
+!/backend/pythonzip/
