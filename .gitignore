@@ -1,18 +1,14 @@
-# 忽略 Python 虚拟环境
 .venv/
-venv/
-
-# 忽略 Python 缓存
-__pycache__/
-*.pyc
-
-# 忽略下载的视频和临时文件
-downloads/
+**/__pycache__/
+*.py[cod]
+frontend/node_modules/
+frontend/dist/
+.env
+.env.*
+!.env.example
+/mp4/
+backend/downloads/
 *.mp4
+*.mp3
 *.m4a
-
-# 忽略 VS Code 配置
-.vscode/
-
-# 忽略系统隐藏文件
-.DS_Store
+*.webm
