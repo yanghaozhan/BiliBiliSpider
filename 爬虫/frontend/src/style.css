@@ -1,0 +1,10 @@
+/* 这是全局样式，负责撑开整个屏幕并居中 */
+body {
+  background-color: #f4f5f7;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  display: flex;
+  justify-content: center; /* 水平居中 */
+  align-items: center;     /* 垂直居中 */
+  height: 100vh;           /* 高度占满整个屏幕 */
+  margin: 0;               /* 去掉默认的 8px 白边 */
+}

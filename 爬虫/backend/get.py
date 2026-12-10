@@ -50,7 +50,7 @@ audio_url = play_resp['data']['dash']['audio'][0]['baseUrl']
 # 清理文件名中的非法字符
 safe_title = re.sub(r'[\\/:*?"<>|]', '_', title)
 
-save_dir = "视频下载"
+save_dir = r"D:\ZhuoMian\Python\爬虫\mp4"
 
 # 2. 如果电脑上没有这个文件夹，自动帮你建一个
 if not os.path.exists(save_dir):
@@ -73,7 +73,7 @@ with requests.get(video_url, headers=headers, stream=True, cookies=cookies) as r
     with open(video_file, 'wb') as f:   #open(文件路径, 打开模式),把open函数简称为f
         
         # 第三层（再缩进）：在水桶里面，开始循环接水
-        for chunk in r.iter_content(chunk_size=1024*1024):
+        for chunk in r.iter_content(chunk_size=1024*1024*5):
             
             # 第四层（再缩进）：把接到的水倒进去
             f.write(chunk)
@@ -83,7 +83,7 @@ with requests.get(video_url, headers=headers, stream=True, cookies=cookies) as r
 print("开始下载音频流...")
 with requests.get(audio_url, headers=headers, stream=True, cookies=cookies) as r:
     with open(audio_file, 'wb') as f:
-        for chunk in r.iter_content(chunk_size=1024*1024):
+        for chunk in r.iter_content(chunk_size=1024*1024*5):
             f.write(chunk)
 
 print("正在使用 FFmpeg 合并音视频...")
