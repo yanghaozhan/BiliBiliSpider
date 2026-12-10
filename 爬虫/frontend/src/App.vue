@@ -47,7 +47,7 @@ const downloadVideo = async () => {
 
   try {
     // 请求咱们刚才写的 FastAPI 后端接口
-    const response = await fetch('http://127.0.0.1:8000/api/download', {
+    const response = await fetch('http://127.0.0.1:9999/api/download', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
