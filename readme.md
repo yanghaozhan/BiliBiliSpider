@@ -1,6 +1,6 @@
 # B 站视频解析与下载工具
 
-![1796898731193](image/readme/1796898731193.png)
+![1796950661304](image/readme/1796950661304.png)
 
 这是一个在本机运行的视频解析与下载项目。前端使用 Vue 3 和 Vite，后端使用 FastAPI；后端通过 requests 请求 B 站接口，使用 FFmpeg 合并视频流与音频流。
 
@@ -18,7 +18,7 @@
 
 ## 项目结构
 
-~~~text
+```text
 爬虫/
 ├── backend/
 │   ├── .env               # 本机 Cookie 配置，不提交到 Git
@@ -35,7 +35,7 @@
 │   └── vite.config.js
 ├── b站视频下载/            # 本机下载目录，不提交到 Git
 └── readme.md
-~~~
+```
 
 ## 环境要求
 
@@ -54,9 +54,9 @@ ffmpeg -version
 
 在 backend 目录中创建 .env 文件，与 get.py 放在同一层，内容为一行：
 
-~~~text
+```text
 BILIBILI_COOKIE=在这里填写你自己的Cookie
-~~~
+```
 
 backend/.env.example 是不含真实 Cookie 的模板。可以复制后改名为 .env，再填入自己的 Cookie。真实 Cookie 属于登录凭证，请勿贴到聊天、截图、README 或 GitHub；.gitignore 会忽略 backend/.env，但会保留 backend/.env.example。
 
@@ -121,9 +121,9 @@ Vite 会将构建结果写入 backend/static/。之后从项目根目录启动�
 
 当前代码中的 save_dir 是相对路径 b站视频下载。启动脚本会先切换到项目根目录，因此用爬虫启动.bat 启动时，MP4 会保存到：
 
-~~~text
+```text
 D:\ZhuoMian\Python\爬虫\b站视频下载
-~~~
+```
 
 下载过程中会在该目录创建视频和音频临时文件；合并成功后会删除临时文件，只保留最终版 MP4。若从其他工作目录直接运行 Python，下载目录也会相对那个工作目录生成。
 
